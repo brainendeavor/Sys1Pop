@@ -1685,7 +1685,7 @@ dependencies = [
 
 [[package]]
 name = "sys1pop-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "candle-core",
  "candle-nn",
@@ -1698,7 +1698,7 @@ dependencies = [
 
 [[package]]
 name = "sys1pop-worker"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "getrandom 0.2.17",
  "lru",

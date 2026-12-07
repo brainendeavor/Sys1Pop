@@ -1,6 +1,6 @@
 {
   "name": "sys1pop",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Developer CLI for Sys1Pop autonomous edge decision engine in Cloudflare Workers",
   "bin": {
     "sys1pop": "./dist/index.js"
