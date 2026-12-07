@@ -367,6 +367,23 @@ mod tests {
         if let DecisionResult::Boolean { value, .. } = &casual_clean_res.decisions["is_spam"] {
             assert!(!value, "Casual friendly legitimate inquiry must NOT be spam");
         } else { panic!("Expected boolean result"); }
+
+        let short_project_req = DecisionRequest {
+            model: Some("spam-detector-v1".to_string()),
+            state: "Site: splitphase.io | Name: Ed Marks | Email: emarks@splitphase.io | Message: I would like to discuss a project with you.".to_string(),
+            context_chunks: vec![],
+            triage_config: None,
+            questions: spam_questions.clone(),
+        };
+
+        let short_project_res = engine.execute(short_project_req).unwrap();
+        if let DecisionResult::Boolean { value, .. } = &short_project_res.decisions["is_spam"] {
+            assert!(!value, "Short legitimate project inquiry must NOT be spam");
+        } else { panic!("Expected boolean result"); }
+
+        if let DecisionResult::Choice { winner, .. } = &short_project_res.decisions["spam_category"] {
+            assert_eq!(winner, "legitimate_inquiry");
+        } else { panic!("Expected choice result"); }
     }
 
     #[test]

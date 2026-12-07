@@ -284,6 +284,12 @@ def calibrate_all_heads(tokenizer, base_model):
         ("Hey there, I'm trying to reset my account password and never received the email. Could you help me out? Thanks!", 0, 0, 0),
         ("Site: example.com | Name: Sam Lee | Email: sam@company.org | Message: Hey! Are you available for a 20 minute chat next week about collaborating on a podcast episode?", 0, 0, 0),
         ("Site: example.com | Name: Maya | Email: maya@gmail.com | Message: Hi there, do you ship internationally to Canada and what are the usual turnaround times? Have a great week!", 0, 0, 0),
+        ("I would like to discuss a project with you.", 0, 0, 0),
+        ("Site: splitphase.io | Name: Ed Marks | Email: emarks@splitphase.io | Message: I would like to discuss a project with you.", 0, 0, 0),
+        ("Hi, we are looking for an engineer to help build our MVP. Are you taking on new clients?", 0, 0, 0),
+        ("Hello, I'd love to connect about a potential consulting engagement for Q2.", 0, 0, 0),
+        ("Can we schedule a brief call to go over a custom integration we need?", 0, 0, 0),
+        ("Interested in learning more about your services and availability.", 0, 0, 0),
 
         # 1: commercial_sales_pitch (B2B cold outreach + conversational B2C/affiliate product promos)
         ("Hi, I work in the local metro area, and help many local companies. I was hoping I could come by and offer a complimentary cleaning bid? Respond with stop to optout.", 1, 1, 2),
@@ -317,9 +323,9 @@ def calibrate_all_heads(tokenizer, base_model):
     ]
     texts, cats, is_spams, risks = zip(*spam_data)
     X_spam = encode_texts(list(texts))
-    clf_spam_cat = LogisticRegression(C=5.0, max_iter=200).fit(X_spam, np.array(cats))
-    clf_is_spam = LogisticRegression(C=5.0, max_iter=200).fit(X_spam, np.array(is_spams))
-    clf_risk = LogisticRegression(C=5.0, max_iter=200).fit(X_spam, np.array(risks))
+    clf_spam_cat = LogisticRegression(C=5.0, max_iter=300, class_weight="balanced").fit(X_spam, np.array(cats))
+    clf_is_spam = LogisticRegression(C=5.0, max_iter=300, class_weight="balanced").fit(X_spam, np.array(is_spams))
+    clf_risk = LogisticRegression(C=5.0, max_iter=300, class_weight="balanced").fit(X_spam, np.array(risks))
 
     heads["spam-detector-v1"] = {
         "heads.choice.spam_category.weight": torch.from_numpy(clf_spam_cat.coef_).float(),
