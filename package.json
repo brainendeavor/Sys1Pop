@@ -1,6 +1,6 @@
 {
   "name": "@sys1pop/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK for Sys1Pop autonomous edge decision engine in Cloudflare Workers",
   "main": "packages/sdk/dist/index.js",
   "module": "packages/sdk/dist/index.mjs",
