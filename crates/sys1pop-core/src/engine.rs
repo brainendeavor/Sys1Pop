@@ -319,7 +319,25 @@ mod tests {
             assert_eq!(winner, "commercial_sales_pitch");
         } else { panic!("Expected choice result"); }
 
-        // 4. Clean Inquiry Test
+        // 4. Conversational B2C / Affiliate Product Promo Spam Test
+        let promo_req = DecisionRequest {
+            model: Some("spam-detector-v1".to_string()),
+            state: "Site: example.com | Name: Sarah | Email: sarah@gmail.com | Message: Hey :) Hope you're doing well! I just discovered these tan through bikinis that have thousands of tiny pores that let sunlight in so you can get a gorgeous tan with much softer tan lines! Perfect if you've got a spring break trip planned, so have a look over here: https://tanthroughswim.store Have a wonderful one!".to_string(),
+            context_chunks: vec![],
+            triage_config: None,
+            questions: spam_questions.clone(),
+        };
+
+        let promo_res = engine.execute(promo_req).unwrap();
+        if let DecisionResult::Boolean { value, .. } = &promo_res.decisions["is_spam"] {
+            assert!(value, "Conversational product promo spam must be classified as spam");
+        } else { panic!("Expected boolean result"); }
+
+        if let DecisionResult::Choice { winner, .. } = &promo_res.decisions["spam_category"] {
+            assert_eq!(winner, "commercial_sales_pitch");
+        } else { panic!("Expected choice result"); }
+
+        // 5. Clean Inquiry Test (formal + casual friendly)
         let clean_req = DecisionRequest {
             model: Some("spam-detector-v1".to_string()),
             state: "Hello, I would like to schedule a technical briefing on deploying Sys1Pop across our global edge points of presence.".to_string(),
@@ -336,6 +354,19 @@ mod tests {
         if let DecisionResult::Choice { winner, .. } = &clean_res.decisions["spam_category"] {
             assert_eq!(winner, "legitimate_inquiry");
         } else { panic!("Expected choice result"); }
+
+        let casual_clean_req = DecisionRequest {
+            model: Some("spam-detector-v1".to_string()),
+            state: "Site: example.com | Name: Alex | Email: alex@gmail.com | Message: Hey :) Hope you're doing well! Quick question about your availability next month for a consulting project.".to_string(),
+            context_chunks: vec![],
+            triage_config: None,
+            questions: spam_questions.clone(),
+        };
+
+        let casual_clean_res = engine.execute(casual_clean_req).unwrap();
+        if let DecisionResult::Boolean { value, .. } = &casual_clean_res.decisions["is_spam"] {
+            assert!(!value, "Casual friendly legitimate inquiry must NOT be spam");
+        } else { panic!("Expected boolean result"); }
     }
 
     #[test]

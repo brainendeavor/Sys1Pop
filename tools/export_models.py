@@ -271,7 +271,7 @@ def calibrate_all_heads(tokenizer, base_model):
     print("⚙️ Calibrating Decision Heads for 'spam-detector-v1'...")
     spam_data = [
         # (text, cat, is_spam, risk_0_indexed)
-        # 0: legitimate_inquiry
+        # 0: legitimate_inquiry (formal B2B + casual friendly human inquiries)
         ("Hello, I would like to schedule a technical briefing on deploying your platform across our edge points of presence.", 0, 0, 0),
         ("Hi team, what is your pricing for enterprise customers and do you offer SLA guarantees?", 0, 0, 0),
         ("Good morning, we are evaluating your API for integration with our CRM. Where can I find documentation?", 0, 0, 0),
@@ -279,13 +279,24 @@ def calibrate_all_heads(tokenizer, base_model):
         ("Hi, does your service support multi-region failover and EU data residency compliance?", 0, 0, 0),
         ("Dr. Jane Doe reaching out regarding technical briefing on deploying Sys1Pop across our global edge points of presence.", 0, 0, 0),
         ("Just a quick question regarding team plan billing details.", 0, 0, 1),
+        ("Hey :) Hope you're doing well! Quick question about your consulting availability next month for a small project.", 0, 0, 0),
+        ("Hi! Love your work on the site. I ran into a broken link on the pricing page in Safari—thought I'd let you know!", 0, 0, 0),
+        ("Hey there, I'm trying to reset my account password and never received the email. Could you help me out? Thanks!", 0, 0, 0),
+        ("Site: example.com | Name: Sam Lee | Email: sam@company.org | Message: Hey! Are you available for a 20 minute chat next week about collaborating on a podcast episode?", 0, 0, 0),
+        ("Site: example.com | Name: Maya | Email: maya@gmail.com | Message: Hi there, do you ship internationally to Canada and what are the usual turnaround times? Have a great week!", 0, 0, 0),
 
-        # 1: commercial_sales_pitch
+        # 1: commercial_sales_pitch (B2B cold outreach + conversational B2C/affiliate product promos)
         ("Hi, I work in the local metro area, and help many local companies. I was hoping I could come by and offer a complimentary cleaning bid? Respond with stop to optout.", 1, 1, 2),
         ("Hey there, our agency specializes in B2B lead generation. Can we set up a quick 10-minute call this Thursday to share how we scaled similar companies?", 1, 1, 2),
         ("Hello, I am reaching out to introduce our cloud cost optimization services. We guarantee 30% savings on AWS. Unsubscribe here.", 1, 1, 2),
         ("Hi, wanted to follow up on my previous note. We provide outsourced SDR and sales staffing solutions. Reply with STOP to unsubscribe.", 1, 1, 2),
         ("Business Development Rep reaching out to offer facilities management bid. Respond with stop to optout.", 1, 1, 2),
+        ("Hey :) Hope you're doing well! I just discovered these tan through bikinis that have thousands of tiny pores that let sunlight in so you can get a gorgeous tan with much softer tan lines! Perfect if you've got a spring break trip planned, so have a look over here: https://tanthroughswim.store Have a wonderful one!", 1, 1, 3),
+        ("Hey there! Just came across these amazing posture correctors that relieve back pain in days! Check them out over here: https://ergoback.shop Use my discount code SAVE20. Have a great day!", 1, 1, 3),
+        ("Hi! Hope your week is going awesome! I recently found this awesome portable espresso maker for travel and camping, take a look here: https://brewgo.store Totally worth checking out!", 1, 1, 3),
+        ("Site: example.com | Name: Chloe | Email: chloe.deals@gmail.com | Message: Hey :) Hope you're having a great day! I just found these magnetic eyelashes that stay on all day without glue, check them out at https://glamlash.store!", 1, 1, 3),
+        ("Site: example.com | Name: Jordan | Email: promo@swimwear.store | Message: Summer is coming! Have a look over here at our new collection of UV swimwear with 40% off today: https://sunwear.store", 1, 1, 3),
+        ("Hello friend! I discovered an incredible whitening toothpaste and LED kit that gives instant results. Grab yours at https://brightsmile.online before the sale ends!", 1, 1, 3),
 
         # 2: seo_backlink_spam
         ("Hello team, I noticed your website has great content but low Google ranking. We offer high-quality backlinks and guest posts with DA 80+ to get you to #1 on search engines.", 2, 1, 2),
